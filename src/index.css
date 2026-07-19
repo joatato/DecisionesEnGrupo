@@ -1,0 +1,281 @@
+:root {
+  --text: #4b5563;
+  --text-h: #08060d;
+  --bg: #fff;
+  --border: #e5e4e7;
+  --card-bg: #f7f7f9;
+  --accent: #7c3aed;
+  --green: #16a34a;
+  --green-dark: #15803d;
+  --red: #dc2626;
+  --red-dark: #b91c1c;
+  --neutral: #4b5563;
+  --neutral-dark: #374151;
+
+  font: 18px/145% system-ui, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #d1d5db;
+    --text-h: #f3f4f6;
+    --bg: #111217;
+    --border: #2e303a;
+    --card-bg: #1a1b22;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+h1,
+h2 {
+  color: var(--text-h);
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+h1 {
+  font-size: 32px;
+}
+
+h2 {
+  font-size: 20px;
+}
+
+.page {
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  min-height: 100svh;
+}
+
+.subtitle {
+  color: var(--text);
+  margin-bottom: 24px;
+}
+
+.card {
+  border: 1px solid var(--border);
+  background: var(--card-bg);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 16px;
+  font-size: 14px;
+}
+
+.field input {
+  font-size: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.checkbox-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+
+.options-editor {
+  margin-bottom: 16px;
+}
+
+.option-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.option-row input {
+  flex: 1;
+  font-size: 16px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text-h);
+}
+
+.remove-btn {
+  border: none;
+  background: transparent;
+  color: var(--red);
+  font-size: 18px;
+  cursor: pointer;
+  padding: 0 8px;
+}
+
+.link-btn {
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px 0;
+}
+
+.primary-btn,
+.secondary-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 10px;
+  border: none;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: white;
+}
+
+.primary-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.error {
+  color: var(--red);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.room-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.room-code {
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.options-grid {
+  display: grid;
+  gap: 12px;
+  margin: 24px 0;
+}
+
+.options-2 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.options-3,
+.options-4 {
+  grid-template-columns: 1fr;
+}
+
+.vote-btn {
+  padding: 28px 16px;
+  border-radius: 16px;
+  border: none;
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+}
+
+.vote-green {
+  background: var(--green);
+}
+.vote-green:active {
+  background: var(--green-dark);
+}
+
+.vote-red {
+  background: var(--red);
+}
+.vote-red:active {
+  background: var(--red-dark);
+}
+
+.vote-neutral {
+  background: var(--neutral);
+  text-align: left;
+}
+.vote-neutral:active {
+  background: var(--neutral-dark);
+}
+
+.voted-msg {
+  margin: 24px 0;
+  font-size: 16px;
+}
+
+.results {
+  margin-top: 24px;
+}
+
+.result-row {
+  margin-bottom: 14px;
+}
+
+.result-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.result-bar-bg {
+  height: 10px;
+  border-radius: 6px;
+  background: var(--border);
+  overflow: hidden;
+}
+
+.result-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.winner-banner {
+  margin-top: 16px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.share-box {
+  margin-top: 32px;
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: 10px;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  word-break: break-all;
+}
