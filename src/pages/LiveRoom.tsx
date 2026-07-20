@@ -8,7 +8,7 @@ import {
   clearLiveVote,
   resetLive,
 } from "../lib/api";
-import { scaleColor } from "../lib/colors";
+import { scaleColor, TIE_COLOR } from "../lib/colors";
 
 interface Props {
   user: User;
@@ -53,9 +53,14 @@ export default function LiveRoom({ user }: Props) {
   const total = yes + no;
   const myChoice = live[user.userId]?.choice;
 
+  const isTie = total > 0 && yes === no;
   const fraction = total > 0 ? yes / total : 0.5;
   const activeIndex = Math.round(fraction * (memberCount - 1));
-  const resultColor = total > 0 ? scaleColor(activeIndex, memberCount) : "var(--surface-2)";
+  const resultColor = isTie
+    ? TIE_COLOR
+    : total > 0
+      ? scaleColor(activeIndex, memberCount)
+      : "var(--surface-2)";
 
   const leader = total === 0 ? "—" : yes > no ? "Sí" : no > yes ? "No" : "Empate";
 
@@ -111,7 +116,7 @@ export default function LiveRoom({ user }: Props) {
             {Array.from({ length: memberCount }, (_, i) => (
               <span
                 key={i}
-                className={`scale-cell ${total > 0 && i === activeIndex ? "active" : ""}`}
+                className={`scale-cell ${!isTie && total > 0 && i === activeIndex ? "active" : ""}`}
                 style={{ background: scaleColor(i, memberCount) }}
               />
             ))}

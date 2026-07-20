@@ -18,6 +18,9 @@ export function optionColor(optionId: string, index: number, total: number): str
   return PASTELS[index % PASTELS.length];
 }
 
+/** Neutral amber used specifically for a tied result (not part of the scale steps). */
+export const TIE_COLOR = "hsl(42, 70%, 74%)";
+
 /**
  * Pastel color on a red→green scale. fraction 0 = most red (No),
  * 1 = most green (Sí), 0.5 = neutral amber.
