@@ -13,6 +13,7 @@ dist-ssr
 *.local
 .env
 .claude/settings.local.json
+.firebase
 
 # Editor directories and files
 .vscode/*
