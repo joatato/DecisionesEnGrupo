@@ -17,3 +17,22 @@ export function optionColor(optionId: string, index: number, total: number): str
   }
   return PASTELS[index % PASTELS.length];
 }
+
+/**
+ * Pastel color on a red→green scale. fraction 0 = most red (No),
+ * 1 = most green (Sí), 0.5 = neutral amber.
+ */
+export function balanceColor(fraction: number): string {
+  const clamped = Math.max(0, Math.min(1, fraction));
+  const hue = 6 + clamped * 132; // 6 (red) → 138 (green)
+  return `hsl(${hue}, 62%, 72%)`;
+}
+
+/**
+ * The i-th step of an N-step graduation from most red to most green.
+ * With `steps` = 4 members this yields 4 colors, red → green.
+ */
+export function scaleColor(index: number, steps: number): string {
+  if (steps <= 1) return balanceColor(0.5);
+  return balanceColor(index / (steps - 1));
+}

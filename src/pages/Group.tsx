@@ -93,6 +93,15 @@ export default function Group({ user }: Props) {
         </div>
       </header>
 
+      <button className="live-entry" onClick={() => navigate(`/group/${code}/live`)}>
+        <span className="live-entry-dot" />
+        <span>
+          <strong>Sala en vivo</strong>
+          <span className="live-entry-sub">Votación Sí/No al instante</span>
+        </span>
+        <span className="live-entry-arrow">›</span>
+      </button>
+
       <section className="members-strip">
         {memberList.map((m, i) => (
           <div key={i} className="member-chip" title={m.name}>

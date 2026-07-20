@@ -1,7 +1,8 @@
-import { get, ref, remove, set, update } from "firebase/database";
+import { get, onDisconnect, ref, remove, set, update } from "firebase/database";
 import { db } from "../firebase";
 import {
   YES_NO_OPTIONS,
+  type Choice,
   type Group,
   type Option,
   type User,
@@ -98,4 +99,37 @@ export async function setProposalStatus(
 
 export async function deleteProposal(code: string, propId: string): Promise<void> {
   await remove(ref(db, `groups/${code}/proposals/${propId}`));
+}
+
+function liveVoteRef(code: string, userId: string) {
+  return ref(db, `groups/${code}/live/${userId}`);
+}
+
+/** Live room: cast/replace the current user's Sí/No vote. */
+export async function castLiveVote(
+  code: string,
+  userId: string,
+  choice: Choice
+): Promise<void> {
+  await set(liveVoteRef(code, userId), { choice, ts: Date.now() });
+}
+
+/** Live room: remove the current user's vote (back to neutral / on leaving). */
+export async function clearLiveVote(code: string, userId: string): Promise<void> {
+  await remove(liveVoteRef(code, userId));
+}
+
+/** Ensure the vote is removed if the browser closes or loses connection. */
+export function armLiveAutoRemove(code: string, userId: string): void {
+  onDisconnect(liveVoteRef(code, userId)).remove();
+}
+
+/** Cancel the pending auto-remove (called before an intentional stay). */
+export function cancelLiveAutoRemove(code: string, userId: string): void {
+  onDisconnect(liveVoteRef(code, userId)).cancel();
+}
+
+/** Live room: clear all votes to start fresh. */
+export async function resetLive(code: string): Promise<void> {
+  await remove(ref(db, `groups/${code}/live`));
 }

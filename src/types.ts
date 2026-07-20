@@ -23,6 +23,13 @@ export interface Vote {
   ts: number;
 }
 
+export type Choice = "yes" | "no";
+
+export interface LiveVote {
+  choice: Choice;
+  ts: number;
+}
+
 export interface Proposal {
   title: string;
   description?: string;
@@ -42,6 +49,8 @@ export interface Group {
   createdAt: number;
   members?: Record<string, Member>;
   proposals?: Record<string, Proposal>;
+  /** Persistent live Sí/No room, one per group. Keyed by userId. */
+  live?: Record<string, LiveVote>;
 }
 
 /** A group as tracked locally in the user's browser. */
