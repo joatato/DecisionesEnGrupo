@@ -2,7 +2,7 @@
 
 App web para tomar decisiones en grupo en tiempo real: creá una sala con una pregunta (Sí/No o con opciones personalizadas), compartí el código o el link, y mirá los resultados actualizarse en vivo en todos los celulares conectados.
 
-**App en vivo:** https://joatato.github.io/DecisionesEnGrupo/
+**App en vivo:** https://decisionesengrupo.web.app
 
 ## Correr en desarrollo
 
@@ -15,7 +15,13 @@ Abrí la URL local en varias pestañas o dispositivos de la misma red para proba
 
 ## Deploy
 
-Cada push a `main` dispara el workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), que compila la app y la publica en GitHub Pages automáticamente. El propio workflow habilita Pages con fuente "GitHub Actions" (`actions/configure-pages`), así que no hay que tocar nada en la interfaz de GitHub.
+La app se publica en **Firebase Hosting**. Para desplegar:
+
+```
+npm run deploy
+```
+
+Esto compila (`npm run build`) y sube `dist/` a Firebase Hosting (`decisionesengrupo.web.app`). Requiere estar logueado con `npx firebase-tools login`.
 
 ## Firebase
 
