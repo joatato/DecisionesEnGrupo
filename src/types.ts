@@ -1,3 +1,18 @@
+export type VotingType = "yesno" | "multi";
+
+export interface User {
+  userId: string;
+  name: string;
+  avatar: string; // emoji
+}
+
+export interface Member {
+  name: string;
+  avatar: string;
+  role: "admin" | "member";
+  joinedAt: number;
+}
+
 export interface Option {
   id: string;
   label: string;
@@ -5,25 +20,43 @@ export interface Option {
 
 export interface Vote {
   optionId: string;
-  name: string;
   ts: number;
 }
 
-export interface Participant {
-  name: string;
-  joinedAt: number;
+export interface Proposal {
+  title: string;
+  description?: string;
+  createdBy: string; // userId
+  createdByName: string;
+  createdAt: number;
+  votingType: VotingType;
+  status: "voting" | "closed";
+  options: Option[];
+  votes?: Record<string, Vote>;
 }
 
-export interface Room {
+export interface Group {
+  name: string;
+  votingType: VotingType;
+  createdBy: string;
   createdAt: number;
-  question: string;
-  options: Option[];
-  status: "voting" | "closed";
-  votes?: Record<string, Vote>;
-  participants?: Record<string, Participant>;
+  members?: Record<string, Member>;
+  proposals?: Record<string, Proposal>;
+}
+
+/** A group as tracked locally in the user's browser. */
+export interface MyGroup {
+  code: string;
+  name: string;
+  joinedAt: number;
 }
 
 export const YES_NO_OPTIONS: Option[] = [
   { id: "yes", label: "Sí" },
   { id: "no", label: "No" },
+];
+
+export const AVATARS = [
+  "🦊", "🐼", "🐨", "🐸", "🐙", "🦉", "🦄", "🐝",
+  "🌵", "🍎", "🍕", "🌮", "⚽", "🎸", "🚀", "🌈",
 ];

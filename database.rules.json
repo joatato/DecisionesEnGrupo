@@ -1,6 +1,6 @@
 {
   "rules": {
-    "rooms": {
+    "groups": {
       ".read": true,
       ".write": true
     }
