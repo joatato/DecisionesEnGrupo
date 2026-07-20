@@ -2,17 +2,27 @@
 
 App web para tomar decisiones en grupo en tiempo real: creá una sala con una pregunta (Sí/No o con opciones personalizadas), compartí el código o el link, y mirá los resultados actualizarse en vivo en todos los celulares conectados.
 
-## 1. Crear el proyecto de Firebase (gratis)
+**App en vivo:** https://joatato.github.io/DecisionesEnGrupo/
 
-1. Andá a [console.firebase.google.com](https://console.firebase.google.com/) y creá un proyecto nuevo.
-2. En el menú lateral entrá a **Build → Realtime Database** y creá una base de datos.
-   - Elegí la ubicación que prefieras.
-   - Empezá en **modo de prueba** (test mode) para que la app funcione sin login. Las reglas de test mode expiran a los 30 días; después vas a tener que renovarlas o escribir reglas propias (ver abajo).
-3. En **Configuración del proyecto → Tus apps**, agregá una app web (ícono `</>`). Te va a dar un objeto de configuración con `apiKey`, `authDomain`, `databaseURL`, etc.
+## Correr en desarrollo
 
-### Reglas de la base de datos (recomendado, más allá del modo de prueba)
+```
+npm install
+npm run dev
+```
 
-Como la app no tiene login, cualquiera con el link puede leer/escribir. Para este uso (grupos de confianza votando) alcanza con reglas abiertas pero explícitas:
+Abrí la URL local en varias pestañas o dispositivos de la misma red para probar la sincronización en vivo. La configuración de Firebase ya viene en el código ([src/firebase.ts](src/firebase.ts)), así que no hace falta ningún `.env` para arrancar.
+
+## Deploy
+
+Cada push a `main` dispara el workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), que compila la app y la publica en GitHub Pages automáticamente. El propio workflow habilita Pages con fuente "GitHub Actions" (`actions/configure-pages`), así que no hay que tocar nada en la interfaz de GitHub.
+
+## Firebase
+
+El proyecto usa **Firebase Realtime Database** para sincronizar los votos en tiempo real.
+
+- La config web de Firebase (`apiKey`, `authDomain`, etc.) está commiteada directamente en [src/firebase.ts](src/firebase.ts). Estos valores **no son secretos**: viajan en el bundle de cualquier app web de Firebase y son públicos por diseño. La seguridad la dan las reglas de la base de datos, no ocultar la key. ([Docs de Firebase](https://firebase.google.com/docs/projects/api-keys))
+- Las reglas de la base están en [database.rules.json](database.rules.json) y se despliegan con `npx firebase-tools deploy --only database`. Son abiertas (cualquiera con el link puede leer/escribir en `rooms`), lo cual es aceptable para grupos de confianza votando:
 
 ```json
 {
@@ -24,31 +34,6 @@ Como la app no tiene login, cualquiera con el link puede leer/escribir. Para est
   }
 }
 ```
-
-## 2. Configurar variables de entorno locales
-
-Copiá `.env.example` a `.env` y completá los valores con los datos de tu app de Firebase:
-
-```
-cp .env.example .env
-```
-
-## 3. Correr en desarrollo
-
-```
-npm install
-npm run dev
-```
-
-Abrí la URL local en varias pestañas o dispositivos de la misma red para probar la sincronización en vivo.
-
-## 4. Publicar en GitHub Pages
-
-1. Empujá este repo a GitHub (rama `main`).
-2. En **Settings → Pages**, elegí **Source: GitHub Actions**.
-3. En **Settings → Secrets and variables → Actions**, agregá un secret por cada variable de `.env.example` (mismo nombre, ej. `VITE_FIREBASE_API_KEY`).
-4. Cada push a `main` dispara el workflow [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), que hace build y publica en Pages automáticamente.
-5. La app queda disponible en `https://<usuario>.github.io/<repo>/`.
 
 ## Cómo funciona
 
