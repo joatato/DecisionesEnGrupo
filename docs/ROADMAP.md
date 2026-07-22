@@ -82,9 +82,35 @@ Ideas registradas para más adelante:
 - **Modo "Todos Proponen":** fase de lluvia → votación → rondas de runoff.
 - **Control de participación:** esperar a N votantes, quórum configurable, timer por propuesta, bloquear sala.
 - **Reversibilidad:** cambiar el voto, reabrir/deshacer decisiones, "otra ronda".
-- **Realtime social:** presencia (quién está online), ver quién votó sin revelar qué, reacciones con emojis, reveal animado.
 - **Contexto por propuesta:** foto, link, ubicación de Maps, comentarios.
 - **Plantillas:** "¿Dónde comemos?", "¿Qué serie?", "Elegir fecha".
-- **Compartir:** QR para unirse, imagen del resultado para WhatsApp, PWA instalable.
 - **Seguridad (endurecer reglas DB):** validación de estructura/tamaño en `database.rules.json`, impedir borrar votos ajenos, auto-expiración de datos viejos, considerar Firebase Anonymous Auth + App Check.
+
+---
+
+## Plan creativo v2 — "Que el grupo se sienta presente en la sala"
+
+Norte: la superpotencia de la app es la **co-presencia en tiempo real**. Todos los epics empujan a que *se sienta al grupo moverse*.
+
+### Epic A — La sala viva ⭐ (EN CURSO)
+- **Avatares que toman partido:** cada miembro presente es un avatar que se desliza al lado Sí/No al votar; el indeciso queda flotando en el centro.
+- **Reacciones flotantes:** tirar 😂🔥👏 que suben por la pantalla de todos.
+- **Presencia:** mostrar quién está en la sala ahora (aunque no haya votado).
+- Latido colectivo cuando votan todos · sonido + háptica.
+
+### Epic B — El que canta (facilitador)
+- Cola de propuestas rápidas + modo presentador con botón "Siguiente" que resetea la sala.
+- Modo proyector para tirar a una pantalla grande.
+
+### Epic C — Más formas de decidir
+- Voto por **intensidad** (mantener apretado), voto secreto con reveal, carta de veto, ranking/puntos/aprobación.
+
+### Epic D — Memoria del grupo
+- Historial de decisiones + **stats de personalidad** del grupo (cuánto dice Sí, el más indeciso, tiempo promedio).
+
+### Epic E — Sin fricción
+- PWA instalable, QR para unirse, push ("te están esperando"), compartir resultado como imagen.
+
+### Epic F — Cimientos
+- Endurecer reglas DB, login anónimo (1 persona = 1 voto real), offline, accesibilidad.
 ```

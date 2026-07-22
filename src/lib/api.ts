@@ -1,4 +1,12 @@
-import { get, onDisconnect, ref, remove, set, update } from "firebase/database";
+import {
+  get,
+  onDisconnect,
+  push,
+  ref,
+  remove,
+  set,
+  update,
+} from "firebase/database";
 import { db } from "../firebase";
 import {
   YES_NO_OPTIONS,
@@ -105,6 +113,32 @@ function liveVoteRef(code: string, userId: string) {
   return ref(db, `groups/${code}/live/${userId}`);
 }
 
+function presentRef(code: string, userId: string) {
+  return ref(db, `groups/${code}/present/${userId}`);
+}
+
+/** Mark the user as present in the live room; auto-clean vote + presence on disconnect. */
+export async function enterLiveRoom(code: string, userId: string): Promise<void> {
+  onDisconnect(presentRef(code, userId)).remove();
+  onDisconnect(liveVoteRef(code, userId)).remove();
+  await set(presentRef(code, userId), true);
+}
+
+/** Remove presence and vote when the user leaves the room. */
+export async function leaveLiveRoom(code: string, userId: string): Promise<void> {
+  await remove(presentRef(code, userId));
+  await remove(liveVoteRef(code, userId));
+}
+
+/** Send a floating reaction; it removes itself after a few seconds. */
+export function sendReaction(code: string, emoji: string): void {
+  const reactionsRef = ref(db, `groups/${code}/reactions`);
+  const entry = push(reactionsRef, { emoji, ts: Date.now() });
+  setTimeout(() => {
+    remove(entry).catch(() => {});
+  }, 4500);
+}
+
 /** Live room: cast/replace the current user's Sí/No vote. */
 export async function castLiveVote(
   code: string,
@@ -114,19 +148,9 @@ export async function castLiveVote(
   await set(liveVoteRef(code, userId), { choice, ts: Date.now() });
 }
 
-/** Live room: remove the current user's vote (back to neutral / on leaving). */
+/** Live room: remove the current user's vote (back to neutral). */
 export async function clearLiveVote(code: string, userId: string): Promise<void> {
   await remove(liveVoteRef(code, userId));
-}
-
-/** Ensure the vote is removed if the browser closes or loses connection. */
-export function armLiveAutoRemove(code: string, userId: string): void {
-  onDisconnect(liveVoteRef(code, userId)).remove();
-}
-
-/** Cancel the pending auto-remove (called before an intentional stay). */
-export function cancelLiveAutoRemove(code: string, userId: string): void {
-  onDisconnect(liveVoteRef(code, userId)).cancel();
 }
 
 /** Live room: clear all votes to start fresh. */

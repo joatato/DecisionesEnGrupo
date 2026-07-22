@@ -30,6 +30,11 @@ export interface LiveVote {
   ts: number;
 }
 
+export interface Reaction {
+  emoji: string;
+  ts: number;
+}
+
 export interface Proposal {
   title: string;
   description?: string;
@@ -51,7 +56,13 @@ export interface Group {
   proposals?: Record<string, Proposal>;
   /** Persistent live Sí/No room, one per group. Keyed by userId. */
   live?: Record<string, LiveVote>;
+  /** Who is currently in the live room (presence). Keyed by userId. */
+  present?: Record<string, boolean>;
+  /** Ephemeral floating reactions in the live room. Keyed by push id. */
+  reactions?: Record<string, Reaction>;
 }
+
+export const REACTION_EMOJIS = ["😂", "🔥", "👏", "❤️", "😮", "🎉"];
 
 /** A group as tracked locally in the user's browser. */
 export interface MyGroup {
